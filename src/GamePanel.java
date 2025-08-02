@@ -4,16 +4,14 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionListener;
-import java.awt.image.BufferedImage;
-import java.security.Key;
-import java.util.HashMap;
+import java.util.HashSet;
 
 public class GamePanel extends JPanel implements MouseMotionListener, KeyListener {
 
     int x,y;
-    int playerX;
+    int playerX = 500;
     DataLoader dataLoader;
-    HashMap<Integer, String> keyEvent = new HashMap<>();
+    HashSet<Integer> keyEvent = new HashSet<>();
 
     GamePanel() {
         addMouseMotionListener(this);
@@ -33,8 +31,15 @@ public class GamePanel extends JPanel implements MouseMotionListener, KeyListene
         //player
         g.setColor(Color.MAGENTA);
         g.fillRect(playerX,60, 50, 100);
-        if(keyEvent.containsKey(KeyEvent.VK_D)) {
-            playerX += 1;
+        if (keyEvent.contains(KeyEvent.VK_D)) {
+            for(Image currImage:dataLoader.getImages()){
+                currImage.x -= 1;
+            }
+        }
+        if (keyEvent.contains(KeyEvent.VK_A)) {
+            for(Image currImage:dataLoader.getImages()){
+                currImage.x += 1;
+            }
         }
     }
 
@@ -55,10 +60,7 @@ public class GamePanel extends JPanel implements MouseMotionListener, KeyListene
 
     @Override
     public void keyPressed(KeyEvent e) {
-        //System.out.println(e.getKeyCode());
-        if(!keyEvent.containsKey(e.getKeyCode())){
-             keyEvent.put(e.getKeyCode(), "pressed");
-        }
+        keyEvent.add(e.getKeyCode());
     }
 
     @Override

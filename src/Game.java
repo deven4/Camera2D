@@ -1,13 +1,9 @@
 import javax.swing.*;
-import java.awt.*;
 import java.util.Arrays;
 
 public class Game implements Runnable {
     JFrame frame;
     GamePanel gamePanel;
-    double delta;
-    double lastTime;
-
 
     public Game() {
         frame = new JFrame();
@@ -17,11 +13,7 @@ public class Game implements Runnable {
         frame.add(gamePanel);
         frame.setVisible(true);
         frame.setSize(1000, 800);
-        try {
-            Thread.sleep(5000);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+        frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         start();
     }
 
@@ -35,6 +27,9 @@ public class Game implements Runnable {
 
     @Override
     public void run() {
+        double delta = 0;
+        double lastTime = System.nanoTime();
+
         while (true) {
             long currentTime = System.nanoTime();
             int TARGET_FPS = 100;
